@@ -1,4 +1,4 @@
-# Creator discovery: final method (18 Dec 2026)
+# Creator sourcing: final method (18 Dec 2026, set C added 23 Dec)
 
 Two different kinds of people are being looked for. They overlap only a little, so each has its own rule.
 
@@ -50,6 +50,20 @@ All tests label an account on its older reels and check what its newer reels did
 What worked: reel-first hashtag sourcing (about 30c per strong account). What did not: brand tagged feeds, TikTok keyword search, Instagram account search, curator accounts, and treating commenters as candidates.
 
 Costs: about US$0.0023 an item. A 12-hashtag run costs roughly US$6 in full mode.
+
+## Set C: curated introductions (added 23 Dec 2026)
+
+A third route, used as a source of candidates rather than a rule: the accounts that trusted partners follow.
+
+- **Why following, not followers.** A partner's following list is short and is their own peer group. A follower list is long and mostly audience.
+- **What was run.** Following lists for ten partners (capped at about 1,000 for the four who follow thousands): 6,522 follows, 6,105 distinct accounts, 337 followed by two or more partners.
+- **What came out.** 190 Australian creators and trade accounts between 500 and 80,000 followers. Reach was checked for 102; 13 met set A or B (13%). 60% are in trades and 78 are earthmoving, civil or plant, where hashtags found almost none.
+- **Overlap matters a little.** 3 of 35 accounts followed by one partner qualified, against 9 of 57 followed by two. Small sample.
+- **Value.** Not a higher hit rate than hashtags (13% against about 17%). The value is that the accounts are on-niche and each comes with a partner who can make the introduction.
+- **Partners form two circles.** Fitters (@ellittlefitter, @diggerblondie, @blonde_mechanics) and earthmoving (@earthworkshub, @embe_hire_healsjack_, @lawto_diggin, @thedirtcartel).
+- **Limits.** A follow does not prove the two know each other; follow-backs were not checked. Sorting accounts into person, business or brand was automatic. Two accounts that passed the reach rule turned out not to be in Australia when the bios were read by hand.
+
+Cost: about US$11.40 in total (US$4.57 for the lists, US$1.61 for profile lookups, US$5.22 for reel scrapes and tests).
 
 ## Reference partners
 
