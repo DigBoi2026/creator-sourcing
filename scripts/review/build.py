@@ -10,7 +10,8 @@ def num(x):
 def fl(x):
     try: return float(x)
     except: return None
-FOREIGN={'garagedesigneu':'Finland','baggerbetrieb_wolfgang.ebner':'Germany','usuisetsubi':'Japan','bell.construction':'Oregon, USA'}
+FOREIGN={'garagedesigneu':'Finland','baggerbetrieb_wolfgang.ebner':'Germany','usuisetsubi':'Japan','bell.construction':'Oregon, USA','hal_e___':'Wellington, NZ','lex_mossie':'Rotterdam','ianwannemacher':'Ohio, USA','mk.vi_mk.vi':'London','troy_tonking_52':'South Africa'}
+OFF={'manisfiveofficial_':'a band','clb.wtf':'comedy','severinmoscow':'no trade link','justspicer_':'self-improvement','gilad.kio':'music','esh_esh_eshaay':'comedy','shamilatina':'no trade link','thedopamine_drop':'quotes page','thestubbz':'no trade link'}
 acc=collections.OrderedDict()
 def get(h):
     return acc.setdefault(h,{'h':h,'sets':[],'why':[],'picked':False,'new':False})
@@ -33,6 +34,8 @@ for r in free:
     a=get(r['handle']); a['new']=True
     if r['handle'] in FOREIGN:
         a['sets']=['Excluded']; a['why']=['Passed the numbers but based in '+FOREIGN[r['handle']]]
+    elif r['handle'] in OFF:
+        a['sets']=['Excluded']; a['why']=['Passed the numbers but off-niche ('+OFF[r['handle']]+'), location not confirmed']
     else:
         for s in r['label'].split(' + '):
             a['sets'].append({'A core':'A core','A wildcard':'A wildcard','B':'B core'}[s])
@@ -52,6 +55,8 @@ outside=[('mining.australia',65108,24800,'Followed by four partners, incl. @digg
 ('concretepetee',37718,190966,'Followed by @embe_hire_healsjack_','Over the set A follower limit and posts too rarely for set B. Location not checked.'),
 ('justinjmeyer',30916,58055,'Followed by @embe_hire_healsjack_','Over the set A follower limit, no set B label. Location not checked.'),
 ('eddiemarshallexcavations',28242,34900,'Followed by @embe_hire_healsjack_','Over the set A follower limit, no set B label. Location not checked.'),
+('venald_retaining_walls',5584,31244,'Followed by @earthworkshub','Strong typical reel but no reel over the hit bar. Location not checked.'),
+('diggingthrudadstunes',49922,112462,'Followed by @thedirtcartel','Over the set A follower limit, no set B label. Niche and location not checked.'),
 ('eliteexcavationco',1855,19693,'Followed by @embe_hire_healsjack_','Strong typical reel but no reel over the hit bar. Location not checked.')]
 for h,f,t,s,w in outside:
     if h in acc and acc[h]['sets'] and acc[h]['sets']!=['Near B']: continue
