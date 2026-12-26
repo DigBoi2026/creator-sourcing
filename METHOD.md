@@ -2,6 +2,14 @@
 
 Two different kinds of people are being looked for. They overlap only a little, so each has its own rule.
 
+## Scope as revised on 26 Dec 2026
+
+- **Set A is the focus.** `data/set-a.csv` holds two tiers. Core: 15k followers or fewer, 2+ of the latest 12 reels over 40k, best reel 20x followers or more. Wildcard: up to 25k followers and one of: one very big reel (100k+ and 50x followers), one hit while posting twice a week or more, meets the proof at 15-25k followers, new and fast-growing with a reel over 40k, or two big reels at 10-20x. Wildcards are deliberate long shots: a single big reel did not predict another in testing.
+- **Set B is a separate list.** `data/set-b.csv`: Core meets all four tests; Near misses exactly one and has a typical reel of 5k or more. Hashtags are no longer the main source for set B; it is fed from set C and set E.
+- **Set C is lookalike discovery.** Partners' and proven picks' following lists are used to find more accounts like them. The introduction path is a bonus, not the point.
+- **Set E is the Meta creator marketplace.** Searched by the owner in Meta Business Suite. The search API needs the `instagram_creator_marketplace_discovery` permission with advanced access, which the current token does not have.
+- **Measuring can be free.** Instagram's official business discovery lookup, run through the brand's own account, returned followers, post count and likes, comments and views on the latest 12 posts for 14 of 16 test accounts. It cannot read personal accounts and gives no geotags, commenters or pinned flag. Roughly 200 lookups an hour.
+
 ## The two sets
 
 | | Set A: arbitrage creators | Set B: community sharers |
