@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creator shortlist review</title>
+<meta name="claude:search" content="A review list of Australian Instagram creator accounts grouped into set A (low followers, big reels), set A wildcards, set B (steady reach, frequent posting) and accounts outside the rules. Filter by set, trade, recent posting or search, mark each account yes, maybe or no, and copy the decisions as text. A sortable shortlist table with a sourcing summary at the top.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: black masthead with a yellow rule, a sourcing table, then one dense review table under a sticky filter bar. */
+:root{
+  --ink:#141412; --paper:#f6f6f1; --panel:#ffffff; --line:#d9d9cf; --muted:#5f5f55;
+  --accent:#e6e21a; --accent-ink:#141412; --mast:#141412; --mast-ink:#f6f6f1;
+  --yes:#1f7a3d; --maybe:#9a6a00; --no:#b3261e; --chip:#ecece4;
+  --display:"League Spartan","Bahnschrift","Arial Narrow",sans-serif;
+  --body:"Bahnschrift","Barlow","DIN Alternate","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#eeeee6; --paper:#121210; --panel:#1b1b18; --line:#34342e; --muted:#a3a396;
+    --mast:#000000; --mast-ink:#f6f6f1; --yes:#5ecb84; --maybe:#e3b341; --no:#ff8a80; --chip:#2a2a25;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#eeeee6; --paper:#121210; --panel:#1b1b18; --line:#34342e; --muted:#a3a396;
+  --mast:#000000; --mast-ink:#f6f6f1; --yes:#5ecb84; --maybe:#e3b341; --no:#ff8a80; --chip:#2a2a25;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45}
+a{color:inherit}
+header{background:var(--mast);color:var(--mast-ink);border-bottom:6px solid var(--accent);padding:28px 20px 22px}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-family:var(--display);font-weight:800;font-size:34px;line-height:1.05;margin:0 0 8px;text-wrap:balance;letter-spacing:-.01em}
+header p{margin:0;max-width:68ch;color:#cfcfc4}
+main{padding:22px 20px 60px;display:flex;flex-direction:column;gap:26px}
+h2{font-family:var(--display);font-weight:700;font-size:21px;margin:0 0 10px;text-wrap:balance}
+.note{color:var(--muted);max-width:72ch;margin:0 0 10px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;white-space:nowrap;background:var(--panel)}
+td.n,th.n{text-align:right;white-space:nowrap}
+th button{all:unset;cursor:pointer}
+th button:hover,th button:focus-visible{color:var(--ink);text-decoration:underline}
+#src td:first-child{font-weight:600;white-space:nowrap}
+#src td{min-width:120px}
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);padding:10px 0;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tab,.tog,.act{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 11px;border-radius:999px;cursor:pointer}
+.tab[aria-pressed="true"],.tog[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.tab span{color:var(--muted);margin-left:4px}
+.tab[aria-pressed="true"] span{color:var(--accent-ink)}
+.act{border-radius:6px;background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:600}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#q{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);min-width:180px;flex:1;max-width:260px}
+.count{color:var(--muted);font-size:14px;margin-left:auto}
+.acct a{font-weight:600;text-decoration:none;border-bottom:2px solid var(--accent)}
+.acct{min-width:230px;max-width:340px}
+.bio{color:var(--muted);font-size:13px;margin-top:3px;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.chip{font-size:11.5px;background:var(--chip);border-radius:4px;padding:1px 6px;white-space:nowrap}
+.chip.set{background:var(--ink);color:var(--paper);font-weight:600}
+.chip.pick{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.chip.warn{border:1px solid var(--maybe);color:var(--maybe);background:transparent}
+.why{font-size:13px;color:var(--muted);min-width:150px;max-width:230px}
+.why b{color:var(--ink);font-weight:600}
+.dec{display:flex;gap:4px;white-space:nowrap}
+.dec button{font:inherit;font-size:13px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:4px 8px;border-radius:5px;cursor:pointer}
+.dec button[aria-pressed="true"][data-v="yes"]{background:var(--yes);border-color:var(--yes);color:#fff}
+.dec button[aria-pressed="true"][data-v="maybe"]{background:var(--maybe);border-color:var(--maybe);color:#fff}
+.dec button[aria-pressed="true"][data-v="no"]{background:var(--no);border-color:var(--no);color:#fff}
+tr.d-no td{opacity:.5}
+tr.d-yes td:first-child{box-shadow:inset 4px 0 0 var(--yes)}
+tr.d-maybe td:first-child{box-shadow:inset 4px 0 0 var(--maybe)}
+#out{display:none;width:100%;min-height:120px;font:13px/1.4 ui-monospace,Menlo,monospace;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
+#msg{font-size:14px;color:var(--muted)}
+ul.plain{margin:0;padding-left:18px;max-width:72ch}
+ul.plain li{margin-bottom:4px}
+@media (max-width:520px){h1{font-size:27px}.count{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Creator shortlist review</h1>
+  <p>Australian Instagram accounts that passed the reach rules, as at 26 December 2026. Nobody here has been contacted or added to the tracker. Mark each one yes, maybe or no, then copy your decisions.</p>
+</div></header>
+<main class="wrap">
+
+<section>
+  <h2>How each set is sourced</h2>
+  <div class="scroll"><table id="src">
+    <thead><tr><th>Set</th><th>Who it is</th><th>Rule</th><th>How the names were found</th><th class="n">On this page</th></tr></thead>
+    <tbody>
+      <tr><td>A core</td><td>Low followers, proven content skill. Buy content and usage rights.</td><td>15,000 followers or fewer, 2 or more of the latest 12 reels over 40,000 plays, best reel at least 20 times followers.</td><td>Hashtag and keyword searches (paid scrape), accounts our partners follow (paid scrape, then the free official lookup).</td><td class="n" data-c="A core"></td></tr>
+      <tr><td>A wildcards</td><td>Looser bets: one very big reel, a new fast-growing account, or the proof at 15,000 to 25,000 followers.</td><td>25,000 followers or fewer and one wildcard test met. Unproven: a single big reel did not predict another in testing.</td><td>Same sources as A core.</td><td class="n" data-c="A wildcard"></td></tr>
+      <tr><td>B core</td><td>Steady reach to their own community. Gift and work with over time.</td><td>Typical reel at least 10,000 plays and at least half their followers, 2 or more reels a week, a reel in the last 45 days.</td><td>Mostly accounts our partners follow; a few from searches. Hashtags play a small part.</td><td class="n" data-c="B core"></td></tr>
+      <tr><td>Near B</td><td>Misses one set B test.</td><td>Typical reel at least 5,000 and exactly one test missed, usually posting rate.</td><td>Same sources as B core.</td><td class="n" data-c="Near B"></td></tr>
+      <tr><td>C (source)</td><td>Not a separate list. It is the route: people our trusted partners follow.</td><td>Each account is then scored against A and B.</td><td>Following lists of 10 partners: 6,105 accounts. 633 checked with the free lookup so far, 478 readable, about 4,000 to go.</td><td class="n" data-c="new"></td></tr>
+      <tr><td>E (not run)</td><td>Meta's Creator Marketplace search.</td><td>Filters set inside Meta Business Suite.</td><td>Needs you to run the searches; our connection lacks the permission.</td><td class="n">0</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>What to keep in mind</h2>
+  <ul class="plain">
+    <li>Play counts are Instagram only, from each account's latest 12 own reels, pinned reels excluded where known.</li>
+    <li>Most accounts are contracting businesses, not full-time creators. The Business and Quiet chips flag these.</li>
+    <li>"Not confirmed" location means nothing in the bio places them in Australia. Check the profile before saying yes.</li>
+    <li>Accounts found through the free lookup have no location tags and no pinned-reel flag, so their figures are slightly less clean.</li>
+    <li>No outcome has been tested yet: replies, gifted-product reels or ad performance.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Accounts to review</h2>
+  <p class="note">Shortlisted accounts come first, then the rest by typical reel. Click a column heading to sort. Your marks are saved in this browser only, so use Copy decisions to send them on.</p>
+  <div class="bar">
+    <div class="row" id="tabs"></div>
+    <div class="row">
+      <button class="tog" id="t-trade" aria-pressed="false">Trade accounts only</button>
+      <button class="tog" id="t-active" aria-pressed="false">Posted in the last 30 days</button>
+      <button class="tog" id="t-people" aria-pressed="false">Hide businesses</button>
+      <button class="tog" id="t-new" aria-pressed="false">Found by free lookup</button>
+      <button class="tog" id="t-undec" aria-pressed="false">Not yet marked</button>
+      <input id="q" type="search" placeholder="Search handle or bio" aria-label="Search handle or bio">
+      <span class="count" id="count"></span>
+    </div>
+    <div class="row">
+      <button class="act" id="copy">Copy decisions</button>
+      <span id="msg"></span>
+    </div>
+  </div>
+  <textarea id="out" readonly aria-label="Your decisions as text"></textarea>
+  <div class="scroll" style="margin-top:10px"><table id="tbl">
+    <thead><tr>
+      <th><button data-s="h">Account</button></th>
+      <th class="n"><button data-s="f">Followers</button></th>
+      <th class="n"><button data-s="typ">Typical reel</button></th>
+      <th class="n"><button data-s="big">Over 40k</button></th>
+      <th class="n"><button data-s="best">Best reel</button></th>
+      <th class="n"><button data-s="wk">Reels a week</button></th>
+      <th>Location</th>
+      <th>Found via</th>
+      <th>Why / check</th>
+      <th>Decision</th>
+    </tr></thead>
+    <tbody></tbody>
+  </table></div>
+</section>
+</main>
+<script>
+const DATA=/*DATA*/;
+const KEY='creator-review-decisions-v1';
+let dec={};try{dec=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(dec))}catch(e){}};
+const TABS=['All','Shortlisted','A core','A wildcard','B core','Near B','Outside rules','Excluded'];
+const st={tab:'All',trade:false,active:false,people:false,new:false,undec:false,q:'',sort:null,dir:-1};
+const $=s=>document.querySelector(s);
+const fmt=n=>n==null?'–':n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+'M':n.toLocaleString('en-AU');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const inTab=(a,t)=>t==='All'?!a.sets.includes('Excluded'):t==='Shortlisted'?a.picked:a.sets.includes(t);
+document.querySelectorAll('#src [data-c]').forEach(td=>{const c=td.dataset.c;td.textContent=c==='new'?DATA.filter(a=>a.new&&!a.sets.includes('Excluded')).length+' so far':DATA.filter(a=>a.sets.includes(c)).length});
+function tabs(){
+  $('#tabs').innerHTML=TABS.map(t=>`<button class="tab" data-t="${t}" aria-pressed="${st.tab===t}">${t}<span>${DATA.filter(a=>inTab(a,t)).length}</span></button>`).join('');
+}
+function bigNum(a){const m=/^(\d+)\/(\d+)/.exec(a.big||'');return m?+m[1]/+m[2]:-1}
+function rows(){
+  const q=st.q.toLowerCase();
+  let r=DATA.filter(a=>inTab(a,st.tab)&&(!st.trade||a.trade)&&(!st.active||a.wk>0)&&(!st.people||a.biz!==true)&&(!st.new||a.new)&&(!st.undec||!dec[a.h])&&(!q||(a.h+' '+(a.bio||'')+' '+a.src).toLowerCase().includes(q)));
+  const k=st.sort;
+  const v=a=>k==='big'?bigNum(a):(a[k]??-1);
+  r.sort((x,y)=>!k?((y.picked-x.picked)||((y.typ||0)-(x.typ||0))):k==='h'?-st.dir*x.h.localeCompare(y.h):st.dir*(v(x)-v(y)));
+  return r;
+}
+function draw(){
+  const r=rows();
+  $('#tbl tbody').innerHTML=r.map(a=>{
+    const d=dec[a.h]||'';
+    const chips=a.sets.map(s=>`<span class="chip set">${esc(s)}</span>`).join('')+(a.picked?'<span class="chip pick">Shortlisted</span>':'')+(a.trade?'<span class="chip">Trade</span>':'')+(a.biz===true?'<span class="chip">Business</span>':'')+(a.wk===0?'<span class="chip warn">Quiet</span>':'')+(a.new?'<span class="chip">Free lookup</span>':'');
+    const why=[a.note?`<b>${esc(a.note)}</b>`:'',esc(a.why)].filter(Boolean).join('<br>');
+    return `<tr class="d-${d}" data-h="${esc(a.h)}"><td class="acct"><a href="https://www.instagram.com/${encodeURIComponent(a.h)}/reels/" target="_blank" rel="noopener">@${esc(a.h)}</a><div class="chips">${chips}</div><div class="bio">${esc(a.bio)}</div></td>
+    <td class="n">${fmt(a.f)}</td><td class="n">${fmt(a.typ)}</td><td class="n">${esc((a.big||'–').replace('/',' of '))}</td><td class="n">${fmt(a.best)}</td><td class="n">${a.wk==null?'–':a.wk.toFixed(1)}</td>
+    <td>${esc(a.loc)}</td><td class="why">${esc(a.src)}</td><td class="why">${why}</td>
+    <td><div class="dec">${['yes','maybe','no'].map(v=>`<button data-v="${v}" aria-pressed="${d===v}">${v[0].toUpperCase()+v.slice(1)}</button>`).join('')}</div></td></tr>`}).join('')||'<tr><td colspan="10">No accounts match these filters.</td></tr>';
+  const c={yes:0,maybe:0,no:0};Object.values(dec).forEach(v=>c[v]++);
+  $('#count').textContent=`${r.length} shown · ${c.yes} yes, ${c.maybe} maybe, ${c.no} no`;
+}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;st.tab=b.dataset.t;tabs();draw()});
+[['trade','#t-trade'],['active','#t-active'],['people','#t-people'],['new','#t-new'],['undec','#t-undec']].forEach(([k,s])=>$(s).addEventListener('click',e=>{st[k]=!st[k];e.currentTarget.setAttribute('aria-pressed',st[k]);draw()}));
+$('#q').addEventListener('input',e=>{st.q=e.target.value;draw()});
+$('#tbl thead').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.s;if(st.sort===k)st.dir*=-1;else{st.sort=k;st.dir=-1}draw()});
+$('#tbl tbody').addEventListener('click',e=>{const b=e.target.closest('.dec button');if(!b)return;const h=b.closest('tr').dataset.h;if(dec[h]===b.dataset.v)delete dec[h];else dec[h]=b.dataset.v;save();draw()});
+$('#copy').addEventListener('click',async()=>{
+  const by={yes:[],maybe:[],no:[]};DATA.forEach(a=>{if(dec[a.h])by[dec[a.h]].push('@'+a.h)});
+  const txt=['Creator shortlist decisions','YES ('+by.yes.length+'): '+(by.yes.join(', ')||'none'),'MAYBE ('+by.maybe.length+'): '+(by.maybe.join(', ')||'none'),'NO ('+by.no.length+'): '+(by.no.join(', ')||'none')].join('\n');
+  const o=$('#out');o.value=txt;o.style.display='block';
+  try{await navigator.clipboard.writeText(txt);$('#msg').textContent='Copied. Paste it into the chat.'}catch(e){o.select();$('#msg').textContent='Copy was blocked. Select the text below and copy it.'}
+});
+tabs();draw();
+</script>
+</body>
+</html>
