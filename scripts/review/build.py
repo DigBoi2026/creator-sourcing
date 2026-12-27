@@ -10,8 +10,8 @@ def num(x):
 def fl(x):
     try: return float(x)
     except: return None
-FOREIGN={'garagedesigneu':'Finland','baggerbetrieb_wolfgang.ebner':'Germany','usuisetsubi':'Japan','bell.construction':'Oregon, USA','hal_e___':'Wellington, NZ','lex_mossie':'Rotterdam','ianwannemacher':'Ohio, USA','mk.vi_mk.vi':'London','troy_tonking_52':'South Africa'}
-OFF={'manisfiveofficial_':'a band','clb.wtf':'comedy','severinmoscow':'no trade link','justspicer_':'self-improvement','gilad.kio':'music','esh_esh_eshaay':'comedy','shamilatina':'no trade link','thedopamine_drop':'quotes page','thestubbz':'no trade link'}
+FOREIGN={'garagedesigneu':'Finland','baggerbetrieb_wolfgang.ebner':'Germany','usuisetsubi':'Japan','bell.construction':'Oregon, USA','hal_e___':'Wellington, NZ','lex_mossie':'Rotterdam','ianwannemacher':'Ohio, USA','mk.vi_mk.vi':'London','troy_tonking_52':'South Africa','gd.mills':'Edinburgh','gordonbot':'Ontario, Canada','ada_thesparky':'Los Angeles, USA','thedublinsparky':'Dublin'}
+OFF={'manisfiveofficial_':'a band','clb.wtf':'comedy','severinmoscow':'no trade link','justspicer_':'self-improvement','gilad.kio':'music','esh_esh_eshaay':'comedy','shamilatina':'no trade link','thedopamine_drop':'quotes page','thestubbz':'no trade link','reesefamilypodcast':'a podcast','costtura.co':'fashion label','_by.anderson':'fashion label'}
 acc=collections.OrderedDict()
 def get(h):
     return acc.setdefault(h,{'h':h,'sets':[],'why':[],'picked':False,'new':False})
