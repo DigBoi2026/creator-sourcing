@@ -1,11 +1,11 @@
 # Everything captured so far
 
-334 accounts that passed the numbers or were set aside for a stated reason, as at 29 December 2026 (4,445 of 4,649 partner-followed accounts checked).
+340 accounts that passed the numbers or were set aside for a stated reason, as at 29 December 2026 (4,646 of 4,649 partner-followed accounts checked).
 Nobody here has been contacted or added to the tracker. The same list is in `data/captured-all.csv` with bios and links.
 
 An account that passes both tests appears once, under its first group, with both sets named.
 
-## A core (121)
+## A core (122)
 
 | Account | Sets | Followers | Typical reel | Reels over 40k | Best reel | Reels a week | Location | Source | Note |
 |---|---|---|---|---|---|---|---|---|---|
@@ -29,6 +29,7 @@ An account that passes both tests appears once, under its first group, with both
 | [@ballnbuild](https://www.instagram.com/ballnbuild/) | A core | 3,111 | 31,658 | 4/11 | 182,336 | 0.5 | Likely | Followed by @hopkinsconstruction |  |
 | [@skinnerbuild](https://www.instagram.com/skinnerbuild/) | A core | 5,508 | 30,565 | 2/5 | 186,535 | 0.7 | Likely | Followed by @tradie.dad |  |
 | [@unfiltered.chippy](https://www.instagram.com/unfiltered.chippy/) | A core | 1,828 | 30,447 | 3/11 | 445,558 | 0.0 | Likely | Followed by @tradie.dad |  |
+| [@gorillafencingcns](https://www.instagram.com/gorillafencingcns/) | A core | 1,506 | 29,981 | 5/10 | 1,072,097 | 0.0 | Likely | Followed by @thedirtcartel |  |
 | [@jake_wade_painting](https://www.instagram.com/jake_wade_painting/) | A core | 1,788 | 29,134 | 2/7 | 169,883 | 0.2 | Likely | Followed by @tradie.dad |  |
 | [@j.jtoolindustries](https://www.instagram.com/j.jtoolindustries/) | A core + Near B | 4,227 | 29,045 | 5/11 | 299,566 | 1.9 | Confirmed | Hashtag or keyword search | Near B: posts under 2 a week |
 | [@thatcarpentergirly](https://www.instagram.com/thatcarpentergirly/) | A core | 9,377 | 25,415 | 2/10 | 1,019,405 | 0.2 | Not confirmed | Followed by @hopkinsconstruction |  |
@@ -131,7 +132,7 @@ An account that passes both tests appears once, under its first group, with both
 | [@doylesdodownunder](https://www.instagram.com/doylesdodownunder/) | A core | 2,378 | 1,303 | 2/9 | 174,737 | 0.7 | Not confirmed | Followed by @roamin_in_a_ram |  |
 | [@raynerbuildinggroup](https://www.instagram.com/raynerbuildinggroup/) | A core | 440 | 1,216 | 2/12 | 118,354 | 0.0 | Likely | Followed by @tradie.dad |  |
 
-## A wildcard (97)
+## A wildcard (100)
 
 | Account | Sets | Followers | Typical reel | Reels over 40k | Best reel | Reels a week | Location | Source | Note |
 |---|---|---|---|---|---|---|---|---|---|
@@ -159,6 +160,7 @@ An account that passes both tests appears once, under its first group, with both
 | [@oldboyjonnys](https://www.instagram.com/oldboyjonnys/) | A wildcard + Near B | 24,811 | 12,120 | 2/12 | 145,155 | 2.8 | Likely | Hashtag or keyword search | new and fast-growing; Near B: typical under half of followers |
 | [@downunder_bunkers](https://www.instagram.com/downunder_bunkers/) | A wildcard + Near B | 6,390 | 12,060 | 1/12 | 173,068 | 1.4 | Confirmed | Hashtag or keyword search | new and fast-growing; Near B: posts under 2 a week |
 | [@catfm1](https://www.instagram.com/catfm1/) | A wildcard | 1,751 | 10,308 | 1/11 | 154,595 | 0.2 | Not confirmed | Followed by @embe_hire_healsjack_ | one very big reel |
+| [@sawanplumbing](https://www.instagram.com/sawanplumbing/) | A wildcard | 795 | 10,174 | 1/6 | 601,873 | 0.0 | Likely | Followed by @thedirtcartel | one very big reel |
 | [@landscape_cartel](https://www.instagram.com/landscape_cartel/) | A wildcard | 20,276 | 9,768 | 1/12 | 475,808 | 2.6 | Not confirmed | Followed by @tradie.dad | one hit, posts often |
 | [@hayleyrosejordan](https://www.instagram.com/hayleyrosejordan/) | A wildcard | 6,785 | 9,584 | 1/9 | 45,181 | 0.5 | Not confirmed | Followed by @roamin_in_a_ram | new and fast-growing |
 | [@buildwithbon](https://www.instagram.com/buildwithbon/) | A wildcard | 2,062 | 9,404 | 1/8 | 72,953 | 0.7 | Likely | Hashtag or keyword search | new and fast-growing |
@@ -204,6 +206,7 @@ An account that passes both tests appears once, under its first group, with both
 | [@roadkingchassis](https://www.instagram.com/roadkingchassis/) | A wildcard | 6,182 | 3,094 | 1/7 | 120,446 | 0.7 | Likely | Followed by @roamin_in_a_ram | new and fast-growing |
 | [@exertworkwear](https://www.instagram.com/exertworkwear/) | A wildcard | 2,268 | 2,828 | 1/12 | 231,084 | 1.2 | Not confirmed | Followed by @hopkinsconstruction | one very big reel |
 | [@rocksolid_echuca](https://www.instagram.com/rocksolid_echuca/) | A wildcard | 841 | 2,806 | 1/6 | 562,399 | 0.0 | Likely | Followed by @embe_hire_healsjack_ | one very big reel |
+| [@oliveyouhomestead](https://www.instagram.com/oliveyouhomestead/) | A wildcard | 19,573 | 2,764 | 1/11 | 176,377 | 2.1 | Not confirmed | Followed by @roamin_in_a_ram | new and fast-growing |
 | [@mightyequipment](https://www.instagram.com/mightyequipment/) | A wildcard | 973 | 2,746 | 1/10 | 398,627 | 1.2 | Likely | Followed by @earthworkshub | one very big reel |
 | [@nutrienmoree](https://www.instagram.com/nutrienmoree/) | A wildcard | 4,479 | 2,698 | 1/12 | 1,443,137 | 0.0 | Likely | Hashtag or keyword search | one very big reel |
 | [@boundless.circuit](https://www.instagram.com/boundless.circuit/) | A wildcard | 2,418 | 2,649 | 1/12 | 76,628 | 2.8 | Not confirmed | Followed by @roamin_in_a_ram | one hit, posts often |
@@ -226,6 +229,7 @@ An account that passes both tests appears once, under its first group, with both
 | [@truline.carpentry](https://www.instagram.com/truline.carpentry/) | A wildcard | 291 | 1,229 | 1/12 | 219,329 | 0.0 | Likely | Followed by @tradie.dad | one very big reel |
 | [@heavywallbuilders_canberra](https://www.instagram.com/heavywallbuilders_canberra/) | A wildcard | 462 | 1,172 | 1/9 | 406,519 | 0.0 | Likely | Followed by @earthworkshub | one very big reel |
 | [@cardinal_c](https://www.instagram.com/cardinal_c/) | A wildcard | 1,492 | 1,154 | 1/7 | 121,907 | 0.9 | Not confirmed | Followed by @embe_hire_healsjack_ | one very big reel |
+| [@rusticspiritsco](https://www.instagram.com/rusticspiritsco/) | A wildcard | 2,114 | 1,004 | 1/8 | 246,290 | 0.5 | Likely | Followed by @roamin_in_a_ram | one very big reel |
 | [@remarkabuilt](https://www.instagram.com/remarkabuilt/) | A wildcard | 1,340 | 767 | 1/10 | 126,785 | 0.7 | Confirmed | Hashtag or keyword search | one very big reel |
 | [@cuttsminihire](https://www.instagram.com/cuttsminihire/) | A wildcard | 937 | 721 | 1/5 | 197,851 | 0.0 | Likely | Followed by @earthworkshub | one very big reel |
 | [@zig_energy](https://www.instagram.com/zig_energy/) | A wildcard | 594 | 667 | 1/10 | 107,803 | 0.0 | Likely | Hashtag or keyword search | one very big reel |
@@ -233,7 +237,7 @@ An account that passes both tests appears once, under its first group, with both
 | [@conscape.concrete_landscape](https://www.instagram.com/conscape.concrete_landscape/) | A wildcard | 227 | 446 | 1/12 | 737,214 | 0.0 | Likely | Hashtag or keyword search | one very big reel |
 | [@jgmcarpentryconstruction](https://www.instagram.com/jgmcarpentryconstruction/) | A wildcard | 2,207 | 205 | 1/12 | 119,470 | 2.8 | Not confirmed | Followed by @hopkinsconstruction | one very big reel; one hit, posts often; new and fast-growing |
 
-## B core (30)
+## B core (31)
 
 | Account | Sets | Followers | Typical reel | Reels over 40k | Best reel | Reels a week | Location | Source | Note |
 |---|---|---|---|---|---|---|---|---|---|
@@ -249,6 +253,7 @@ An account that passes both tests appears once, under its first group, with both
 | [@guss.cee](https://www.instagram.com/guss.cee/) | B core | 23,421 | 41,248 | 6/12 | 1,458,258 | 2.8 | Not confirmed | Followed by @tradie.dad | one very big reel; one hit, posts often; meets the proof, 15-25k |
 | [@codecheckau](https://www.instagram.com/codecheckau/) | B core | 63,473 | 38,700 | 6/12 | 215,084 | 2.8 | Likely | Followed by @tradie.dad |  |
 | [@thelovettss](https://www.instagram.com/thelovettss/) | B core | 33,918 | 34,639 | 6/12 |  | 4.9 | Likely | Hashtag or keyword search |  |
+| [@getlost.staywild](https://www.instagram.com/getlost.staywild/) | B core | 17,787 | 34,570 | 6/12 | 1,503,388 | 2.3 | Likely | Followed by @roamin_in_a_ram | one very big reel; meets the proof, 15-25k |
 | [@atj_carpentry_](https://www.instagram.com/atj_carpentry_/) | B core | 12,898 | 31,400 | 6/12 | 127,444 | 2.8 | Likely | Followed by @hopkinsconstruction |  |
 | [@md79aus](https://www.instagram.com/md79aus/) | B core | 56,364 | 31,331 | 4/9 | 79,909 | 2.1 | Not confirmed | Followed by @roamin_in_a_ram |  |
 | [@coastalclassgardens](https://www.instagram.com/coastalclassgardens/) | B core | 17,866 | 27,751 | 5/12 |  | 3.0 | Confirmed | Followed by @tradie.dad |  |
@@ -304,7 +309,7 @@ An account that passes both tests appears once, under its first group, with both
 | [@mining.australia](https://www.instagram.com/mining.australia/) | Outside rules | 65,108 | 24,800 |  |  |  | Not confirmed | Followed by four partners, incl. @diggerblondie | Typical reel under half of followers |
 | [@eliteexcavationco](https://www.instagram.com/eliteexcavationco/) | Outside rules | 1,855 | 19,693 | 1/6 | 42,147 | 0.0 | Not confirmed | Followed by @embe_hire_healsjack_ | Strong typical reel but no reel over the hit bar. Location not checked. |
 
-## Excluded (60)
+## Excluded (61)
 
 | Account | Sets | Followers | Typical reel | Reels over 40k | Best reel | Reels a week | Location | Source | Note |
 |---|---|---|---|---|---|---|---|---|---|
@@ -359,6 +364,7 @@ An account that passes both tests appears once, under its first group, with both
 | [@jess_tsigros](https://www.instagram.com/jess_tsigros/) | Excluded | 3,497 | 3,069 | 2/10 | 174,649 | 1.4 | Not confirmed | Followed by @roamin_in_a_ram | Passed the numbers but off-niche (running and books), location not confirmed |
 | [@lawncare4ulandscaping](https://www.instagram.com/lawncare4ulandscaping/) | Excluded | 1,358 | 3,060 | 1/9 | 447,334 | 1.4 | Southern California, USA | Followed by @tradie.dad | Passed the numbers but based in Southern California, USA |
 | [@dakota_breathes](https://www.instagram.com/dakota_breathes/) | Excluded | 692 | 2,815 | 2/11 | 62,987 | 0.9 | Not confirmed | Followed by @tradie.dad | Passed the numbers but off-niche (breathwork, no trade link), location not confirmed |
+| [@lowbrainwave](https://www.instagram.com/lowbrainwave/) | Excluded | 16,770 | 2,636 | 1/9 | 83,292 | 0.0 | Likely | Followed by @thedirtcartel | Passed the numbers but off-niche (a music act), location not confirmed |
 | [@mk.vi_mk.vi](https://www.instagram.com/mk.vi_mk.vi/) | Excluded | 2,870 | 2,629 | 1/12 | 58,800 | 2.8 | London | Followed by @thedirtcartel | Passed the numbers but based in London |
 | [@keelscarpentry](https://www.instagram.com/keelscarpentry/) | Excluded | 740 | 2,165 | 1/9 | 524,191 | 0.9 | Ireland | Followed by @tradie.dad | Passed the numbers but based in Ireland |
 | [@knoxford](https://www.instagram.com/knoxford/) | Excluded | 1,131 | 1,975 | 2/8 | 174,611 | 1.2 | Likely | Followed by @hopkinsconstruction | Passed the numbers but off-niche (car dealership), location not confirmed |

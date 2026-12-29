@@ -3,8 +3,8 @@
 Everything needed to pick this work up is in this repo. Read in this order: this note, `PROCESS.md`, `METHOD.md`, `CAPTURED.md`.
 
 ## Where things stand
-- **Free lookup:** about 4,450 of 4,649 partner-followed accounts checked. About 200 remain, all near the end of the list. No Apify credit is being spent.
-- **Captured so far:** 334 accounts, listed in `CAPTURED.md` and `data/captured-all.csv`. 121 set A core (12 of them also set B), 97 set A wildcard, 30 set B only, 16 near B, 10 outside the rules, 60 excluded with reasons.
+- **Free lookup:** finished 29 December 2026. All 4,646 partner-followed accounts were checked (the other 3 of the 4,649 are the brand's own accounts and are skipped on purpose). No Apify credit was spent on it.
+- **Captured so far:** 340 accounts, listed in `CAPTURED.md` and `data/captured-all.csv`. 122 set A core (12 of them also set B), 100 set A wildcard (2 of them also set B), 31 set B only, 16 near B, 10 outside the rules, 61 excluded with reasons.
 - **Reviewed by the owner:** none yet. The review page is waiting.
 - **Contacted:** nobody. **Added to the tracker:** nothing.
 - **Tested against real outcomes:** nothing. No gifting or paid pilot has run.
@@ -34,8 +34,9 @@ Not in the repo: the raw Apify scrapes from the hashtag and paid set C runs (abo
 - Process diagrams (private): https://claude.ai/artifact/SH1hUaRrYMjxwu2aajKu4w
 
 ## To resume
-1. Set `DL_AU_ACCESS_TOKEN` (Meta token for the @diggerlid business account) in the environment.
-2. From the repo root run the routine in `PROCESS.md` section 10 until the "left" count is 0.
+The lookup of the partners' following lists is complete, so there is nothing to resume on that list. To extend the method:
+1. Add another trusted partner's following list to `lookup/lookup_todo.json` (fetching a list costs Apify credit, about US$0.0007 a name, so it needs the owner's go-ahead).
+2. Set `DL_AU_ACCESS_TOKEN` (Meta token for the @diggerlid business account) and run the routine in `PROCESS.md` section 10 until the "left" count is 0.
 3. Rebuild and upload the review page.
 
 ## Decisions waiting on the owner
