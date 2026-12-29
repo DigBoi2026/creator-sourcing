@@ -5,6 +5,7 @@ Started December 2026.
 
 ## Start here
 - `METHOD.md`: the final method and the evidence for each rule.
+- `APPROACHES.md`: every approach tried, and how the information is collected and stored.
 - `REVIEW.md`: the current shortlist waiting for a human review.
 - `CLAUDE.md`: notes for an AI session: where things are, keys by name, budget rules, standing rules.
 

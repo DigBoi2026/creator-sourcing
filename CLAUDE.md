@@ -1,7 +1,7 @@
 # Creator sourcing: notes for an AI session
 
 ## Files (this repo)
-- `METHOD.md`: the final method and its evidence. Read this first. `REVIEW.md`: the shortlist awaiting review.
+- `METHOD.md`: the final method and its evidence. Read this first. `APPROACHES.md`: history of approaches and the data flow. `REVIEW.md`: the shortlist awaiting review.
 - `scripts/discover.py`: the pipeline (two-set rule). `scripts/archive/`: earlier rules. `scripts/analysis/`: one-off tests.
 - `data/`: labelled accounts (`two-sets.csv`, `set-c-shortlist.csv`, `partner-eval.csv` and others). `state/commenters.json`: commenter ledger.
 - `docs/deepseek-review.md`: the outside adversarial review, verbatim.
@@ -44,7 +44,7 @@
 - Use reel-scraper play counts. The hashtag scraper's count includes Facebook plays; the script subtracts them.
 
 ## Apify budget
-- Plan: Starter, US$19 included a month; cycle resets on the 8th. The usage cap was raised to US$33 on 17 Dec 2026 for testing.
+- Plan: Starter, US$19 included a month; cycle resets on the 8th. The usage cap stands at US$52 (raised in owner-approved steps during Dec 2026).
 - The daily tagged-UGC listener needs roughly US$0.15-0.25 a day. Check `GET /v2/users/me/limits` before any live run.
 - Do not raise the cap or spend beyond an amount the owner has named.
 
