@@ -1,5 +1,8 @@
+# Run from this folder: python3 build.py
 import csv,json,re,collections
-D='/home/user/creator-sourcing/data/'
+import os
+R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))+'/'
+D=R+'data/'
 def rd(f): return list(csv.DictReader(open(D+f)))
 def bio(s):
     s=re.sub(r'\S+@\S+\.\S+','',s or ''); s=re.sub(r'(\+?\d[\d\s().-]{7,}\d)','',s); s=re.sub(r'\s+',' ',s).strip()
@@ -10,8 +13,8 @@ def num(x):
 def fl(x):
     try: return float(x)
     except: return None
-FOREIGN={'garagedesigneu':'Finland','baggerbetrieb_wolfgang.ebner':'Germany','usuisetsubi':'Japan','bell.construction':'Oregon, USA','hal_e___':'Wellington, NZ','lex_mossie':'Rotterdam','ianwannemacher':'Ohio, USA','mk.vi_mk.vi':'London','troy_tonking_52':'South Africa','gd.mills':'Edinburgh','gordonbot':'Ontario, Canada','ada_thesparky':'Los Angeles, USA','thedublinsparky':'Dublin','habitat.tuinen':'the Netherlands','vpcarpentryandinteriors':'the UK','woodnworks':'North Carolina, USA','keelscarpentry':'Ireland','noslacknz':'New Zealand','inter_racial_plumbing':'the USA','cornerstone_builds':'Auckland, NZ','cdouglasmasonry':'Scotland'}
-OFF={'manisfiveofficial_':'a band','clb.wtf':'comedy','severinmoscow':'no trade link','justspicer_':'self-improvement','gilad.kio':'music','esh_esh_eshaay':'comedy','shamilatina':'no trade link','thedopamine_drop':'quotes page','thestubbz':'no trade link','reesefamilypodcast':'a podcast','costtura.co':'fashion label','_by.anderson':'fashion label','arthursmilkbar':'a cafe','knoxford':'car dealership','official_blueant':'audio electronics brand','the.livrose':'lifestyle, no trade link','dakota_breathes':'breathwork, no trade link','thesandoman':'food','chickenparmachamp':'food','zaine_zaine_':'music'}
+FOREIGN={'baumart.co.at':'Austria','kylejay_carpentry_':'Redditch, England','varglassandmetals':'New York, USA','lawncare4ulandscaping':'Southern California, USA','calthechippy':'Wales','whitepointerboatsnz':'New Zealand','ruggedramadventures':'New Zealand','carpenter_caleb_':'New Zealand','sonofacarpenter7':'the USA, going by the bio (not confirmed)','rocking_j_construction_':'the USA, going by the bio (not confirmed)','riverridgesawmill':'the USA, going by the bio (not confirmed)','impactpolyhammers':'the USA, going by the bio (not confirmed)','eurospec_pov':'the USA, going by the bio (not confirmed)','garagedesigneu':'Finland','baggerbetrieb_wolfgang.ebner':'Germany','usuisetsubi':'Japan','bell.construction':'Oregon, USA','hal_e___':'Wellington, NZ','lex_mossie':'Rotterdam','ianwannemacher':'Ohio, USA','mk.vi_mk.vi':'London','troy_tonking_52':'South Africa','gd.mills':'Edinburgh','gordonbot':'Ontario, Canada','ada_thesparky':'Los Angeles, USA','thedublinsparky':'Dublin','habitat.tuinen':'the Netherlands','vpcarpentryandinteriors':'the UK','woodnworks':'North Carolina, USA','keelscarpentry':'Ireland','noslacknz':'New Zealand','inter_racial_plumbing':'the USA','cornerstone_builds':'Auckland, NZ','cdouglasmasonry':'Scotland'}
+OFF={'blaktancoffee':'a cafe','a2_systems':'coin displays','fighting.fathers':'family-court advocacy','street_mba_':'business interviews','jess_tsigros':'running and books','manisfiveofficial_':'a band','clb.wtf':'comedy','severinmoscow':'no trade link','justspicer_':'self-improvement','gilad.kio':'music','esh_esh_eshaay':'comedy','shamilatina':'no trade link','thedopamine_drop':'quotes page','thestubbz':'no trade link','reesefamilypodcast':'a podcast','costtura.co':'fashion label','_by.anderson':'fashion label','arthursmilkbar':'a cafe','knoxford':'car dealership','official_blueant':'audio electronics brand','the.livrose':'lifestyle, no trade link','dakota_breathes':'breathwork, no trade link','thesandoman':'food','chickenparmachamp':'food','zaine_zaine_':'music'}
 acc=collections.OrderedDict()
 def get(h):
     return acc.setdefault(h,{'h':h,'sets':[],'why':[],'picked':False,'new':False})
@@ -67,9 +70,27 @@ for h,w in [('hollzthebuilder','UK-based (England flag in bio)'),('elijahsgotwoo
     a=get(h); a['sets']=['Excluded']; a['why']=[w]
     for k in ('f','typ','best','wk'): a.setdefault(k,None)
     a.setdefault('big',''); a.setdefault('trade',True); a.setdefault('biz',None); a.setdefault('src','Followed by partners'); a['loc']='Overseas'; a.setdefault('bio','')
+DONE=format(len(json.load(open(R+'lookup/graph_lookup.json'))),',')
 rows=list(acc.values())
 for a in rows: a['why']='; '.join(dict.fromkeys(a['why']))
 print(len(rows),'missing picks',missing,collections.Counter(s for a in rows for s in a['sets']))
 lookups=sum(1 for _ in free)  # labelled readable
 html=open('tpl.html').read().replace('/*DATA*/',json.dumps(rows,ensure_ascii=False).replace('</','<\\/'))
-open('/home/user/creator-sourcing/review/index.html','w').write(html)
+open(R+'review/index.html','w').write(html)
+
+# full list of everything captured, for the handoff
+import csv as _c
+ORDER=['A core','A wildcard','B core','Near B','Outside rules','Excluded']
+def _k(a): return (min(ORDER.index(x) for x in a['sets']) if a['sets'] else 9, -(a.get('typ') or 0))
+cap=sorted(rows,key=_k)
+w=_c.writer(open(D+'captured-all.csv','w',newline=''))
+w.writerow(['handle','link','sets','why','followers','typical_reel','reels_over_40k','best_reel','reels_per_week','trade','source','location','recommended','bio'])
+for a in cap: w.writerow([a['h'],'https://www.instagram.com/'+a['h']+'/',' + '.join(a['sets']),a['why'],a.get('f'),a.get('typ'),a.get('big'),a.get('best'),a.get('wk'),a.get('trade'),a.get('src'),a.get('loc'),'yes' if a['picked'] else '',a.get('bio')])
+def n(x): return '' if x is None else f'{x:,}' if isinstance(x,int) else str(x)
+out=['# Everything captured so far','',f'{len(cap)} accounts that passed the numbers or were set aside for a stated reason, as at 29 December 2026 ({DONE} of 4,649 partner-followed accounts checked).','Nobody here has been contacted or added to the tracker. The same list is in `data/captured-all.csv` with bios and links.','','An account that passes both tests appears once, under its first group, with both sets named.','']
+for g in ORDER:
+    grp=[a for a in cap if a['sets'] and ORDER[min(ORDER.index(x) for x in a['sets'])]==g]
+    out+=[f'## {g} ({len(grp)})','','| Account | Sets | Followers | Typical reel | Reels over 40k | Best reel | Reels a week | Location | Source | Note |','|---|---|---|---|---|---|---|---|---|---|']
+    for a in grp: out.append(f"| [@{a['h']}](https://www.instagram.com/{a['h']}/) | {' + '.join(a['sets'])} | {n(a.get('f'))} | {n(a.get('typ'))} | {a.get('big') or ''} | {n(a.get('best'))} | {n(a.get('wk'))} | {a.get('loc') or ''} | {(a.get('src') or '').replace('|','/')} | {(a['why'] or '').replace('|','/')}{' (recommended earlier)' if a['picked'] else ''} |")
+    out.append('')
+open(R+'CAPTURED.md','w').write('\n'.join(out))

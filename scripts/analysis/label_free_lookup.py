@@ -1,6 +1,7 @@
+# Run from the repo root: python3 scripts/analysis/label_free_lookup.py
 import json, statistics as st, datetime as dt, re, sys, csv, collections
-sys.path.insert(0,"/home/user/creator-sourcing/scripts"); from discover import au_grade
-D=json.load(open("setc/graph_lookup.json")); via=json.load(open("setc/lookup_todo.json"))["via"]
+sys.path.insert(0,"scripts"); from discover import au_grade
+D=json.load(open("lookup/graph_lookup.json")); via=json.load(open("lookup/lookup_todo.json"))["via"]
 now=dt.datetime.now(dt.timezone.utc); T=lambda s: dt.datetime.strptime(s[:19],"%Y-%m-%dT%H:%M:%S").replace(tzinfo=dt.timezone.utc)
 TRADE=re.compile(r"operator|fitter|mechanic|apprentice|tradie|chippy|carpent|sparky|electric|plumb|excavat|digger|dozer|grader|earthmov|earthwor|civil|diesel|mining|fifo|farm|truck|weld|boilermaker|builder|landscap|concret|formwork|fenc|roof|machin|hydraulic|engine|boring|quarry|arbor|tree|lawn|mow|construct",re.I)
 rows=[]; c=collections.Counter()
@@ -31,4 +32,4 @@ rows.sort(key=lambda r:(o[r["label"]],-r["typical_reel"]))
 for r in rows:
     if r["label"]!="none": print(f"  {r['label']:<11} {r['handle']:<28} f={r['followers']:>6} typ={r['typical_reel']:>7} 40k={r['reels_over_40k']:<5} best={r['best']:>8} {r['posts_per_week']:>4}/wk {'T' if r['trade'] else ' '} via {r['followed_by'][:22]:<22}| {r['why'][:22]:<22}| {r['bio'][:40]}")
 print("strong typical but unlabelled:",[(r["handle"],r["followers"],r["typical_reel"]) for r in rows if r["label"]=="none" and r["typical_reel"]>=8000][:10])
-w=csv.DictWriter(open("/home/user/creator-sourcing/data/set-c-free-lookup.csv","w",newline=""),list(rows[0])); w.writeheader(); w.writerows(rows)
+w=csv.DictWriter(open("data/set-c-free-lookup.csv","w",newline=""),list(rows[0])); w.writeheader(); w.writerows(rows)

@@ -4,6 +4,9 @@ How DiggerLid finds Australian creators worth working with, the evidence behind 
 Started December 2026.
 
 ## Start here
+- `HANDOFF.md`: where things stand and what to do next.
+- `PROCESS.md`: the full process, step by step.
+- `CAPTURED.md`: everyone captured so far.
 - `METHOD.md`: the final method and the evidence for each rule.
 - `APPROACHES.md`: every approach tried, and how the information is collected and stored.
 - `REVIEW.md`: the current shortlist waiting for a human review.

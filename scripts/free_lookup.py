@@ -1,5 +1,6 @@
+# Run from the repo root: python3 scripts/free_lookup.py SECONDS
 import os, json, time, urllib.request, urllib.parse, sys, datetime as dt
-tok=os.environ["DL_AU_ACCESS_TOKEN"]; BUDGET=int(sys.argv[1]); CEIL=55; OUT="setc/graph_lookup.json"; t0=time.time()
+tok=os.environ["DL_AU_ACCESS_TOKEN"]; BUDGET=int(sys.argv[1]); CEIL=55; OUT="lookup/graph_lookup.json"; t0=time.time()
 def g(path,**p):
     p["access_token"]=tok
     try:
@@ -10,7 +11,7 @@ def g(path,**p):
     except Exception as e: return {"error":"network: "+type(e).__name__}, {}
 acc,_=g("me/accounts",fields="instagram_business_account{id}",limit="50")
 ig=[a["instagram_business_account"]["id"] for a in acc["data"] if a.get("instagram_business_account")][0]
-todo=json.load(open("setc/lookup_todo.json"))["order"]; done=json.load(open(OUT)) if os.path.exists(OUT) else {}
+todo=json.load(open("lookup/lookup_todo.json"))["order"]; done=json.load(open(OUT)) if os.path.exists(OUT) else {}
 team={"lukefromlid","joelfromlid","justmegbarclay","taylajaynepfitzner","mattjbed","diggerlid"}
 F="username,name,biography,website,followers_count,follows_count,media_count,media.limit(12){like_count,comments_count,timestamp,media_type,media_product_type,view_count,permalink}"
 left=[u for u in todo if u not in done and u not in team]; n=0; net=0
