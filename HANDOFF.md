@@ -4,7 +4,7 @@ Everything needed to pick this work up is in this repo. Read in this order: this
 
 ## Where things stand
 - **Free lookup:** about 4,450 of 4,649 partner-followed accounts checked. About 200 remain, all near the end of the list. No Apify credit is being spent.
-- **Captured so far:** 334 accounts, listed in `CAPTURED.md` and `data/captured-all.csv`. 121 set A core (10 of them also set B), 97 set A wildcard, 30 set B only, 16 near B, 10 outside the rules, 60 excluded with reasons.
+- **Captured so far:** 334 accounts, listed in `CAPTURED.md` and `data/captured-all.csv`. 121 set A core (12 of them also set B), 97 set A wildcard, 30 set B only, 16 near B, 10 outside the rules, 60 excluded with reasons.
 - **Reviewed by the owner:** none yet. The review page is waiting.
 - **Contacted:** nobody. **Added to the tracker:** nothing.
 - **Tested against real outcomes:** nothing. No gifting or paid pilot has run.
